@@ -1,0 +1,165 @@
+/* Reset some default styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    min-height: 90vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:
+      linear-gradient(rgba(15, 32, 39, 0.85), rgba(15, 32, 39, 0.85)),
+      url('https://images.unsplash.com/photo-1588776814546-776eb0bb370e?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+    background-size: cover;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-y: auto;
+    animation: fadeInBg 1.2s ease forwards;
+    width: 100vw;
+}
+
+@keyframes fadeInBg {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* Main container centers everything */
+.main-container {
+    width: 100%;
+    max-width: 400px;
+    background-color: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    transition: all 0.3s ease-in-out;
+    position: relative;
+    opacity: 0;
+    animation: fadeInUp 0.8s forwards;
+    animation-delay: 0.3s;
+}
+
+.main-container:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+}
+
+/* Form elements */
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 2rem;
+    color: #00d9ff;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+    animation: fadeInText 1s ease forwards;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    animation: fadeInText 1s ease forwards;
+    animation-delay: 0.5s;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #a9cfff;
+}
+
+.tb {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1px solid #5ec5ff;
+    border-radius: 12px;
+    color: #f0f8ff;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 0 5px rgba(94, 197, 255, 0.5);
+}
+
+.tb::placeholder {
+    color: #c2e0ff;
+    font-style: italic;
+}
+
+.tb:focus {
+    border-color: #00d9ff;
+    background-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 10px #00d9ff;
+}
+
+/* Login button */
+#button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(145deg, #00d9ff, #0077be);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.35s ease-in-out;
+    box-shadow: 0 4px 15px rgba(0, 217, 255, 0.6);
+    animation: fadeInText 1s ease forwards;
+    animation-delay: 0.7s;
+}
+
+#button:hover {
+    background: linear-gradient(145deg, #0077be, #00d9ff);
+    box-shadow: 0 8px 25px rgba(0, 217, 255, 0.8);
+    transform: translateY(-3px) scale(1.05);
+}
+
+/* Error message styling */
+.error-message {
+    color: #ff6b6b;
+    margin-top: 15px;
+    font-size: 0.95rem;
+    text-align: center;
+    font-weight: 600;
+    animation: fadeInText 1s ease forwards;
+    animation-delay: 0.8s;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInText {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .main-container {
+        padding: 30px 20px;
+        max-width: 90vw;
+    }
+
+    .form-container h2 {
+        font-size: 1.7rem;
+    }
+}

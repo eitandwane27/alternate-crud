@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login Options</title>
+
+  <!-- Google Fonts Poppins -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* Reset and base */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);
+      color: #e0e0e0;
+      line-height: 1.6;
+      font-size: 16px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 3rem 1rem;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.3s ease;
+    }
+
+    /* Container holding login cards */
+    .login-options {
+      display: flex;
+      gap: 3.5rem;
+      max-width: 900px;
+      width: 100%;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Card styles */
+    .login-card {
+      background: rgba(26, 26, 26, 0.75);
+      backdrop-filter: saturate(180%) blur(12px);
+      border-radius: 18px;
+      border: 1.5px solid rgba(229, 57, 53, 0.25);
+      box-shadow: 0 16px 32px rgba(229, 57, 53, 0.15);
+      padding: 2.8rem 2.2rem;
+      flex: 1 1 320px;
+      max-width: 320px;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+      cursor: default;
+    }
+
+    .login-card:hover,
+    .login-card:focus-within {
+      transform: translateY(-10px);
+      box-shadow: 0 22px 44px rgba(229, 57, 53, 0.4);
+      border-color: #e53935;
+    }
+
+    /* Title */
+    .login-card__title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #f44336;
+      text-shadow: 0 0 8px rgba(229, 57, 53, 0.4);
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    /* Description text */
+    .login-card__desc {
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: #bbb;
+      margin-bottom: 2.5rem;
+      text-align: center;
+      line-height: 1.5;
+      user-select: none;
+    }
+
+    /* Buttons styled with gradient */
+    .btn-login {
+      display: inline-block;
+      background: linear-gradient(135deg, #e53935, #c62828);
+      color: white;
+      font-weight: 700;
+      padding: 0.85rem 2.4rem;
+      border-radius: 32px;
+      border: 1.8px solid transparent;
+      box-shadow: 0 8px 22px rgba(229, 57, 53, 0.6);
+      text-align: center;
+      user-select: none;
+      transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      font-size: 1.1rem;
+      letter-spacing: 0.04em;
+    }
+
+    .btn-login:hover,
+    .btn-login:focus-visible {
+      background: transparent;
+      border-color: #e53535;
+      color: #e53935;
+      box-shadow: 0 8px 32px rgba(229, 57, 53, 0.9);
+      outline-offset: 2px;
+    }
+
+    /* Responsive: stack on smaller screens */
+    @media (max-width: 720px) {
+      .login-options {
+        flex-direction: column;
+        gap: 2.5rem;
+        align-items: center;
+      }
+
+      .login-card {
+        max-width: 360px;
+        width: 90vw;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="login-page" role="main" aria-label="Login options page">
+    <section class="login-options">
+      <article class="login-card patient" tabindex="0">
+        <h2 class="login-card__title">Patient Login</h2>
+        <p class="login-card__desc">
+          Access your health records, appointments, and prescriptions.
+        </p>
+        <a href="loginInterface.php" class="btn-login" aria-label="Login as Patient">Login as Patient</a>
+      </article>
+
+      <article class="login-card admin" tabindex="0">
+        <h2 class="login-card__title">Admin Login</h2>
+        <p class="login-card__desc">
+          Manage hospital data, patient records, and staff schedules.
+        </p>
+        <a href="adminInterface.php" class="btn-login" aria-label="Login as Admin">Login as Admin</a>
+      </article>
+    </section>
+  </main>
+
+</body>
+</html>

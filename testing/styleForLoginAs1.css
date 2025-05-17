@@ -1,0 +1,85 @@
+/* Container for the login options */
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+/* Flex container to hold both login cards */
+.login-options {
+  display: flex;
+  gap: 60px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 900px;
+  width: 100%;
+}
+
+/* Individual login card style */
+.login-card {
+  background: rgba(26, 26, 26, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 10px 28px rgba(229, 57, 53, 0.1);
+  padding: 35px 30px;
+  border-radius: 16px;
+  width: 320px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 14px 36px rgba(229, 57, 53, 0.3);
+}
+
+/* Titles inside cards */
+.login-card__title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #f44336;
+  margin-bottom: 15px;
+  text-shadow: 0 0 6px rgba(229, 57, 53, 0.3);
+}
+
+/* Descriptions */
+.login-card__description {
+  font-size: 1rem;
+  color: #bbb;
+  margin-bottom: 30px;
+  line-height: 1.4;
+}
+
+/* Login buttons (reuse existing btn-login styles) */
+.login-card a.btn-login {
+  display: inline-block;
+  padding: 0.7rem 2rem;
+  font-weight: 600;
+  border-radius: 30px;
+  box-shadow: 0 6px 18px rgba(229, 57, 53, 0.5);
+  background: linear-gradient(135deg, #e53935, #c62828);
+  color: #fff;
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.login-card a.btn-login:hover {
+  background: transparent;
+  border: 1px solid #e53935;
+  color: #e53935;
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+  .login-options {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .login-card {
+    width: 100%;
+    max-width: 360px;
+  }
+}
